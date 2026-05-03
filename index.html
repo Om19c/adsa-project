@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijkstra Maps - Shortest Path Finder</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="map"></div>
+
+    <div class="control-panel glass-effect">
+        <div class="header">
+            <h1>Dijkstra Maps</h1>
+            <p>Find the shortest path between cities</p>
+        </div>
+
+        <div class="input-group">
+            <label for="source">Source</label>
+            <div class="select-wrapper">
+                <select id="source">
+                    <option value="" disabled selected>Select starting point...</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="destination">Destination</label>
+            <div class="select-wrapper">
+                <select id="destination">
+                    <option value="" disabled selected>Select destination...</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="find-path-btn" class="primary-btn">
+            Find Best Route
+        </button>
+
+        <div id="result-container" class="result-container hidden">
+            <h3>Route Details</h3>
+            <div class="result-row">
+                <span class="label">Distance:</span>
+                <span id="total-distance" class="value">-- km</span>
+            </div>
+            <div class="route-path" id="route-path">
+                <!-- Path nodes will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
